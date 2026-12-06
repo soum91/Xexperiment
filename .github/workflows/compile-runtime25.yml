@@ -18,7 +18,7 @@ jobs:
           set -eux
           mkdir -p output
           xcrun --sdk iphoneos clang -arch arm64 -miphoneos-version-min=15.0 -fobjc-arc -fblocks -dynamiclib \
-            -framework Foundation -framework UIKit -framework AVFoundation -framework CoreMedia -framework QuartzCore \
+            -framework Foundation -framework UIKit -framework AVFoundation -framework CoreMedia -framework QuartzCore -framework CoreGraphics \
             -install_name @rpath/XExperiment25.dylib -Wl,-dead_strip \
             runtime/X25Runtime.m -o output/XExperiment25.dylib
           xcrun codesign --force --sign - output/XExperiment25.dylib
