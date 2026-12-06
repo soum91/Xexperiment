@@ -1,5 +1,11 @@
 # Changelog
 
+## 12.44 (27) — development candidate
+- Removed the per-query Grok presentation chooser; default selected in settings (native by default).
+- Restored full native controller containment from build 25 and added in-conversation native/floating controls and a draggable minimized bubble.
+- Refined compact material chrome, continuous corners and minimized layout; preserve child controller size when minimized.
+- Compilation, packaging and device validation pending.
+
 ## 12.44 (26) — 2026-12-06 — experimental Drive build
 - Added a Grok presentation selector with native popup, floating window and ask-every-time modes. Defaults to asking.
 - Reworked floating layout to host the inner native Grok controller rather than the outer tray manager, initialize panel geometry before attaching its view, and constrain the content to the panel on resize. Unsupported controller paths retain native presentation.
