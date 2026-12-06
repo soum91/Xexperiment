@@ -1,10 +1,12 @@
 # Changelog
 
-## 12.44 (26) — development candidate
-- Preserve the original Grok popup and add selectable native, floating or ask-every-time presentation.
-- Host the inner native Grok controller rather than embedding the full-screen tray manager; initialize panel geometry before loading the child and constrain its view to the panel.
-- Add labeled Video Watch History and Grok Presentation rows to the existing tweak settings section list. Keep build 24 playback runtime and history store.
-- Compilation and device tests pending.
+## 12.44 (26) — 2026-12-06 — experimental Drive build
+- Added a Grok presentation selector with native popup, floating window and ask-every-time modes. Defaults to asking.
+- Reworked floating layout to host the inner native Grok controller rather than the outer tray manager, initialize panel geometry before attaching its view, and constrain the content to the panel on resize. Unsupported controller paths retain native presentation.
+- Added labeled Video Watch History and Grok Presentation rows at the top of the existing tweak settings. Retained the existing watch-history store; thumbnail and post-link availability depends on native metadata.
+- Replaced only the build 25 UI dylib and version plists. Original executable, build 24 playback runtime, login and ad-filter dylibs remain byte-identical.
+- Compiled successfully in GitHub Actions run 47697700424. Runtime SHA-256 `169afd5174ca5341fa4a035ba0c862701a156695685cc8668b521602efb8c1e3`.
+- Full IPA ZIP verification passed: 304318254 bytes, SHA-256 `a71fd727628730dd709edd6fccee1e329c8d0ef81b5c3011a7362d16746abf53`. Uploaded seven private Drive parts and added the assembly notebook. Floating layout and settings interaction remain unverified on device.
 
 ## 12.44 (25) — 2026-12-06 — experimental Drive build
 - Added an independent, nonmodal Grok window for identified native Grok controller presentations, with draggable header, resize handle, expand, minimize and close. Unmatched presentation paths retain native behavior; native controller containment and touch pass-through require device validation.
