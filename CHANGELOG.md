@@ -1,5 +1,11 @@
 # Changelog
 
+## 12.44 (26) — development candidate
+- Preserve the original Grok popup and add selectable native, floating or ask-every-time presentation.
+- Host the inner native Grok controller rather than embedding the full-screen tray manager; initialize panel geometry before loading the child and constrain its view to the panel.
+- Add labeled Video Watch History and Grok Presentation rows to the existing tweak settings section list. Keep build 24 playback runtime and history store.
+- Compilation and device tests pending.
+
 ## 12.44 (25) — 2026-12-06 — experimental Drive build
 - Added an independent, nonmodal Grok window for identified native Grok controller presentations, with draggable header, resize handle, expand, minimize and close. Unmatched presentation paths retain native behavior; native controller containment and touch pass-through require device validation.
 - Added Video Watch History via the history button in the tweak settings navigation bar. Reads build 24 local scrobbles, with search, watched duration, timestamps, position, JSON sharing, and thumbnails and original-post links when native player/model association is available. Existing anonymous entries retain their playback data. Automatic resume seeking and author metadata are not implemented.
