@@ -1,10 +1,12 @@
 # Changelog
 
-## 12.44 (27) — development candidate
-- Removed the per-query Grok presentation chooser; default selected in settings (native by default).
-- Restored full native controller containment from build 25 and added in-conversation native/floating controls and a draggable minimized bubble.
-- Refined compact material chrome, continuous corners and minimized layout; preserve child controller size when minimized.
-- Compilation, packaging and device validation pending.
+## 12.44 (27) — 2026-12-06 — experimental Drive build
+- Removed the per-query Grok chooser. Native popup is the default; floating mode is selected in Grok Presentation settings.
+- Restored the build 25 full native-controller containment path rather than detaching an inner controller. Added native-to-floating and floating-to-native controls which reuse the same controller; lifecycle and conversation retention need device testing.
+- Added a draggable 52-point minimized bubble, compact system-material header, continuous corners, double-tap expansion, and preferred content size updates. Native tray sizing may still need device-specific fixes.
+- Retained the labeled watch-history settings and build 24 playback runtime. Main executable and login/ad-filter dylibs are byte-identical to build 26.
+- GitHub Actions compilation succeeded (run 47702024244). Runtime SHA-256 `d1ad1ad9ed9b765b3a9b463247dda36c933dd10abc46e3fdc4d6d29239db46ef`.
+- Full IPA ZIP verification passed: 304320493 bytes, SHA-256 `b782fab20434242304e40bedeb06f720e585eba5dcd89f1fa2119028018801aa`. Uploaded seven private Google Drive parts and assembly notebook. Not device-tested. No Grok tab long-press gesture added.
 
 ## 12.44 (26) — 2026-12-06 — experimental Drive build
 - Added a Grok presentation selector with native popup, floating window and ask-every-time modes. Defaults to asking.
