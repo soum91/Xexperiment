@@ -1,5 +1,9 @@
 # Changelog
 
+## 12.44 (24) — development candidate
+- Added native runtime source for Grok tray gates, local tab-editor routing, muted-video audio mixing, seek-state preservation, and private playback-duration logging.
+- Added iOS SDK compilation workflow; the runtime has not yet been packaged or validated on device.
+
 ## 12.44 (23) — 2026-12-05 — experimental Drive build
 - Restored the native autoplay background-audio suppression flag.
 - Set Communities visibility to zero and disabled its default tab without changing the Profile tab.

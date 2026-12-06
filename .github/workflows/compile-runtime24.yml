@@ -1,0 +1,32 @@
+name: Compile Xexperiment build 24 runtime
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'runtime/X24Runtime.m'
+      - '.github/workflows/compile-runtime24.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compile:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile native ARM64 iOS dylib
+        run: |
+          set -eux
+          mkdir -p output
+          xcrun --sdk iphoneos clang -arch arm64 -miphoneos-version-min=15.0 -fobjc-arc -fblocks -dynamiclib \
+            -framework Foundation -framework UIKit -framework AVFoundation -framework CoreMedia \
+            -install_name @rpath/XExperiment24.dylib -Wl,-dead_strip \
+            runtime/X24Runtime.m -o output/XExperiment24.dylib
+          xcrun codesign --force --sign - output/XExperiment24.dylib
+          xcrun otool -hv output/XExperiment24.dylib
+          xcrun otool -l output/XExperiment24.dylib | grep -A6 LC_BUILD_VERSION
+          shasum -a 256 output/XExperiment24.dylib > output/SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: XExperiment24-runtime
+          path: output/
+          if-no-files-found: error
