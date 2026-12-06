@@ -1,9 +1,11 @@
 # Changelog
 
-## 12.44 (25) — development candidate
-- Add a separate native Grok overlay window with drag, resize, expand, minimize and close, scoped to identified Grok controller presentations.
-- Add a visible local watch history screen in tweak settings, reading build 24 data and supplementing it with playback position, thumbnails and verified post identifiers where available.
-- Preserve build 24 runtime and playback hooks. New code is not device-tested.
+## 12.44 (25) — 2026-12-06 — experimental Drive build
+- Added an independent, nonmodal Grok window for identified native Grok controller presentations, with draggable header, resize handle, expand, minimize and close. Unmatched presentation paths retain native behavior; native controller containment and touch pass-through require device validation.
+- Added Video Watch History via the history button in the tweak settings navigation bar. Reads build 24 local scrobbles, with search, watched duration, timestamps, position, JSON sharing, and thumbnails and original-post links when native player/model association is available. Existing anonymous entries retain their playback data. Automatic resume seeking and author metadata are not implemented.
+- Preserved build 24's runtime and playback logic, existing ad-filter and login libraries byte-for-byte; added an independent X25 ARM64 runtime and its Mach-O load command.
+- Compiled successfully on GitHub Actions (run 47695005644) after linking CoreGraphics. Runtime SHA-256 `f9da223355e0672449be0454f180d9edc0daabc90274a0dd7b5db896f71ff0b5`.
+- Updated app and four extension build numbers to 25; verified IPA ZIP integrity and unchanged original executable code. Full IPA: 304312076 bytes, SHA-256 `0e940aea2dde97e7ada13133c6e34fde4ebc80f54019e94e578e6bdeed6d1021`. Uploaded seven private Google Drive parts and added the build 25 assembly notebook. Device behavior not yet validated; no GitHub release IPA asset.
 
 ## 12.44 (24) — 2026-12-06 — experimental Drive build
 - Compiled the new ARM64 iOS runtime on GitHub Actions using iOS SDK 18.5 (run 47691347435); runtime SHA-256 `291f8bca4be1f9b619a39d872ea2784e5f3c26576cf1347ff8b13d872217ccd2`.
