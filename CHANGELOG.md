@@ -1,5 +1,10 @@
 # Changelog
 
+## 12.44 (25) — development candidate
+- Add a separate native Grok overlay window with drag, resize, expand, minimize and close, scoped to identified Grok controller presentations.
+- Add a visible local watch history screen in tweak settings, reading build 24 data and supplementing it with playback position, thumbnails and verified post identifiers where available.
+- Preserve build 24 runtime and playback hooks. New code is not device-tested.
+
 ## 12.44 (24) — 2026-12-06 — experimental Drive build
 - Compiled the new ARM64 iOS runtime on GitHub Actions using iOS SDK 18.5 (run 47691347435); runtime SHA-256 `291f8bca4be1f9b619a39d872ea2784e5f3c26576cf1347ff8b13d872217ccd2`.
 - Routed navigation settings to the existing local tab editor and restored Communities availability while keeping its default-tab gate off.
