@@ -1,5 +1,12 @@
 # Changelog
 
+## 12.44 (28) — development candidate
+- Scope floating Grok layout normalization to the native Grok view ancestry; restore original layout on handoff.
+- Disable and detach the overlay window before returning to the native tray.
+- Restore the visible view-count setting and select system Safari for external links by default.
+- Tune AVPlayer video CDN items for a modest 1.8 Mbps maximum and 8-second forward buffer, preserving existing lower bitrate caps and build 24 playback state handling.
+- Compilation and device validation pending.
+
 ## 12.44 (27) — 2026-12-06 — experimental Drive build
 - Removed the per-query Grok chooser. Native popup is the default; floating mode is selected in Grok Presentation settings.
 - Restored the build 25 full native-controller containment path rather than detaching an inner controller. Added native-to-floating and floating-to-native controls which reuse the same controller; lifecycle and conversation retention need device testing.
