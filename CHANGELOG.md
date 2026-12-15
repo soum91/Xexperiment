@@ -1,11 +1,12 @@
 # Changelog
 
-## 12.44 (28) — development candidate
+## 12.44 (28) — 2026-12-15 — experimental Drive build
 - Scope floating Grok layout normalization to the native Grok view ancestry; restore original layout on handoff.
-- Disable and detach the overlay window before returning to the native tray.
-- Restore the visible view-count setting and select system Safari for external links by default.
-- Tune AVPlayer video CDN items for a modest 1.8 Mbps maximum and 8-second forward buffer, preserving existing lower bitrate caps and build 24 playback state handling.
-- Compilation and device validation pending.
+- Disable touches and detach the floating window before returning to the native Grok tray.
+- Restore visible view counts and select system Safari for external links by default through a one-time settings migration.
+- Tune X video CDN AVPlayer items to a maximum 1.8 Mbps bitrate and an eight-second requested forward buffer, preserving any lower existing bitrate cap and build 24 playback logic. Actual buffering behavior requires device testing.
+- Compilation succeeded in GitHub Actions run 49619960207, attempt 2. Runtime SHA-256: `e58dc7b98dcfc04313f852ab0bd32a696604e285f8acca49ee38b7788fcd5618`.
+- Replaced only the UI runtime and five version plists; verified unchanged main executable, build 24 runtime, login and ad-filter dylibs. IPA ZIP integrity verified, size 304325341 bytes, SHA-256 `b222737109803bb7e39fce6b207a3e951270a3592eb38b040f509db27c672bf8`. All seven parts uploaded privately to Drive. On-device functionality not yet verified.
 
 ## 12.44 (27) — 2026-12-06 — experimental Drive build
 - Removed the per-query Grok chooser. Native popup is the default; floating mode is selected in Grok Presentation settings.
