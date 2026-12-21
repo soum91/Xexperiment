@@ -1,0 +1,32 @@
+name: Compile Xexperiment build 29 runtime
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'runtime/X29Runtime.m'
+      - '.github/workflows/compile-runtime29.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compile:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile ARM64 iOS overlay and history
+        run: |
+          set -eux
+          mkdir -p output
+          xcrun --sdk iphoneos clang -arch arm64 -miphoneos-version-min=15.0 -fobjc-arc -fblocks -dynamiclib \
+            -framework Foundation -framework UIKit -framework AVFoundation -framework CoreMedia -framework QuartzCore -framework CoreGraphics -framework SafariServices -framework WebKit \
+            -install_name @rpath/XExperiment25.dylib -Wl,-dead_strip \
+            runtime/X29Runtime.m -o output/XExperiment25.dylib
+          xcrun codesign --force --sign - output/XExperiment25.dylib
+          xcrun otool -hv output/XExperiment25.dylib
+          shasum -a 256 output/XExperiment25.dylib > output/SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: XExperiment29-runtime
+          path: output/
+          if-no-files-found: error
+
