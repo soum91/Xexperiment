@@ -1,5 +1,11 @@
 # Changelog
 
+## 12.44 (29) — development candidate
+- Reset the build 28 forced Safari preference once to restore X’s in-app browser default. Add a saved Link Browser selector in tweak settings; preserve the native explicit browser action.
+- Resolve exact t.co links from native X expanded-URL routing parameters or URL entities already delivered to the app. No third-party resolver, no URL guessing, no forwarding original request headers to expanded origins. Unknown destinations retain normal routing.
+- Size the floating Grok window itself to the panel, rather than reassigning private child-view frames inside a screen-sized window. Preserve the native controller, bubble, and native handoff.
+- Compilation and device validation pending.
+
 ## 12.44 (28) — 2026-12-15 — experimental Drive build
 - Scope floating Grok layout normalization to the native Grok view ancestry; restore original layout on handoff.
 - Disable touches and detach the floating window before returning to the native Grok tray.
@@ -54,3 +60,4 @@
 - Source release tag `source-12.44` triggers `v12.44-b22` output release, ZIP verification, SHA256 checksum, and FlareStore feed refresh.
 - No patched IPA has yet been uploaded to GitHub Releases. Device authentication remains unverified.
 - Initialized the root FlareStore `repo.json` feed and release-only indexing script.
+
