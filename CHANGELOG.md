@@ -4,7 +4,7 @@
 - Reset the build 28 forced Safari preference once to restore X’s in-app browser default. Add a saved Link Browser selector in tweak settings; preserve the native explicit browser action.
 - Resolve exact t.co links from native X expanded-URL routing parameters or URL entities already delivered to the app. No third-party resolver, no URL guessing, no forwarding original request headers to expanded origins. Unknown destinations retain normal routing.
 - Size the floating Grok window itself to the panel, rather than reassigning private child-view frames inside a screen-sized window. Preserve the native controller, bubble, and native handoff.
-- Compilation and device validation pending.
+- Initial compile succeeded (run 50834051520); packaging test passed against the SHA-256-verified build 28 IPA. The final source adds explicit Safari initializer ownership handling; final runner attempts 50834249215 and 50835726989 are queued. No final IPA published or on-device validation performed.
 
 ## 12.44 (28) — 2026-12-15 — experimental Drive build
 - Scope floating Grok layout normalization to the native Grok view ancestry; restore original layout on handoff.
