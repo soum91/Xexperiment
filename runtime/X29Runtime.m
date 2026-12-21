@@ -75,8 +75,6 @@ static BOOL PossibleHost(UIViewController *v){
 @property(nonatomic) UIViewAutoresizing originalAutoresizing;
 @property(nonatomic) BOOL originalTranslates;
 @property(nonatomic,strong) NSArray<NSLayoutConstraint*> *panelConstraints;
-@property(nonatomic,strong) NSMapTable<UIView*,NSValue*> *originalFrames;
-@property(nonatomic) BOOL layoutBusy;
 @property(nonatomic,strong) UIView *card,*header,*body,*resizeHandle;
 @property(nonatomic,strong) UIButton *minButton;
 @property(nonatomic,weak) UIWindow *baseWindow;
@@ -91,7 +89,6 @@ static BOOL PossibleHost(UIViewController *v){
 - (void)toggleExpand;
 - (void)returnToNative;
 - (void)releasePanel;
-- (void)normalizeTray;
 @end
 static X25Overlay *activeOverlay;
 static BOOL transitioningGrok;
@@ -156,7 +153,6 @@ static UIButton *IconButton(NSString *symbol,NSString *label,id target,SEL sel){
     self.originalPreferredSize=self.content.preferredContentSize;
     UIView *v=self.content.view;
     self.originalFrame=v.frame;self.originalAutoresizing=v.autoresizingMask;self.originalTranslates=v.translatesAutoresizingMaskIntoConstraints;
-    self.originalFrames=[NSMapTable weakToStrongObjectsMapTable];
     self.content.preferredContentSize=self.body.bounds.size;
     [self addChildViewController:self.content];
     v.frame=self.body.bounds;v.translatesAutoresizingMaskIntoConstraints=NO;
@@ -201,11 +197,7 @@ static UIButton *IconButton(NSString *symbol,NSString *label,id target,SEL sel){
         }
     }
     self.resizeHandle.frame=CGRectMake(b.size.width-30,b.size.height-30,30,30);self.resizeHandle.hidden=self.minimized||self.expanded;
-    [self normalizeTray];
 }
-// Grok's own layout engine now sees a real compact window; never overwrite
-// private child frames or preferred sizes after it performs native layout.
-- (void)normalizeTray{}
 - (void)drag:(UIPanGestureRecognizer*)g{
     if(g.state==UIGestureRecognizerStateBegan){self.gestureFrame=self.floatingFrame;self.expanded=NO;}
     if(g.state!=UIGestureRecognizerStateBegan&&g.state!=UIGestureRecognizerStateChanged&&g.state!=UIGestureRecognizerStateEnded)return;
@@ -261,9 +253,6 @@ static UIButton *IconButton(NSString *symbol,NSString *label,id target,SEL sel){
     [self.view endEditing:YES];
     [NSLayoutConstraint deactivateConstraints:self.panelConstraints?:@[]];
     self.panelConstraints=nil;
-    for(UIView *v in self.originalFrames.keyEnumerator){
-        NSValue *frame=[self.originalFrames objectForKey:v];if(frame)v.frame=frame.CGRectValue;
-    }
     UIViewController *child=self.content;
     child.preferredContentSize=self.originalPreferredSize;
     [child willMoveToParentViewController:nil];[child.view removeFromSuperview];[child removeFromParentViewController];
@@ -431,12 +420,14 @@ static WKNavigation *LinkWebLoad(WKWebView *self,SEL cmd,NSURLRequest *request){
     }
     return OrigWebLoad(self,cmd,request);
 }
-static id (*OrigSafari)(id,SEL,NSURL*,SFSafariViewControllerConfiguration*);
-static id LinkSafari(id self,SEL cmd,NSURL *url,SFSafariViewControllerConfiguration *cfg){
+typedef id (*SafariInitIMP)(id __attribute__((ns_consumed)),SEL,NSURL*,SFSafariViewControllerConfiguration*) __attribute__((ns_returns_retained));
+static SafariInitIMP OrigSafari;
+static id __attribute__((ns_returns_retained)) LinkSafari(id __attribute__((ns_consumed)) self,SEL cmd,NSURL *url,SFSafariViewControllerConfiguration *cfg){
     return OrigSafari(self,cmd,ExpandLink(url,nil),cfg);
 }
-static id (*OrigSafariSimple)(id,SEL,NSURL*);
-static id LinkSafariSimple(id self,SEL cmd,NSURL *url){
+typedef id (*SafariSimpleInitIMP)(id __attribute__((ns_consumed)),SEL,NSURL*) __attribute__((ns_returns_retained));
+static SafariSimpleInitIMP OrigSafariSimple;
+static id __attribute__((ns_returns_retained)) LinkSafariSimple(id __attribute__((ns_consumed)) self,SEL cmd,NSURL *url){
     return OrigSafariSimple(self,cmd,ExpandLink(url,nil));
 }
 static void (*OrigOpenExternal)(UIApplication*,SEL,NSURL*,NSDictionary*,void(^)(BOOL));
