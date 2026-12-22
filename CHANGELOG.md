@@ -1,10 +1,10 @@
 # Changelog
 
-## 12.44 (29) — development candidate
+## 12.44 (29) — 2026-12-21 — experimental build
 - Reset the build 28 forced Safari preference once to restore X’s in-app browser default. Add a saved Link Browser selector in tweak settings; preserve the native explicit browser action.
 - Resolve exact t.co links from native X expanded-URL routing parameters or URL entities already delivered to the app. No third-party resolver, no URL guessing, no forwarding original request headers to expanded origins. Unknown destinations retain normal routing.
 - Size the floating Grok window itself to the panel, rather than reassigning private child-view frames inside a screen-sized window. Preserve the native controller, bubble, and native handoff.
-- Initial compile succeeded (run 50834051520); packaging test passed against the SHA-256-verified build 28 IPA. The final source adds explicit Safari initializer ownership handling; final runner attempts 50834249215 and 50835726989 are queued. No final IPA published or on-device validation performed.
+- Final ARM64 runtime compiled successfully in run 50835726989. Runtime SHA-256 `98ab22efb1069393c875013b7b1a98db3b52b35e01c62c6718aed58f5050487d`. IPA ZIP integrity and unchanged main executable/login/ad-filter/runtime24 verified. IPA size 304330002 bytes; SHA-256 `a39243a2a32f677ce3f339378a17b319e24da8db6b758766f2e9b8f5bb1bfa9f`. No on-device validation yet. Runtime changes: a611654e75a627476db92c4d548edda7eb005b87 and ebb6715ad865aa78ea692714cb37c2a7abf6ff29.n 50834051520); packaging test passed against the SHA-256-verified build 28 IPA. The final source adds explicit Safari initializer ownership handling; final runner attempts 50834249215 and 50835726989 are queued. No final IPA published or on-device validation performed.
 
 ## 12.44 (28) — 2026-12-15 — experimental Drive build
 - Scope floating Grok layout normalization to the native Grok view ancestry; restore original layout on handoff.
